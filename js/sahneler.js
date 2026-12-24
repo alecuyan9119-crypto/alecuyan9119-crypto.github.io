@@ -211,6 +211,7 @@
       if (!MOBIL) g.fromTo(bu, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: SURE, ease: 'InOut', scrollTrigger: { trigger: k, start: 'top 55%', toggleActions: 'play none none reverse' } });
       if (!MOBIL) g.fromTo(ku, { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: SURE, delay: .15, ease: 'InOut', scrollTrigger: { trigger: k, start: 'top 55%', toggleActions: 'play none none reverse' } });
       ST.create({ trigger: MOBIL ? t[0] : k, start: MOBIL ? 'top 85%' : 'top 45%', once: true, onEnter: () => parca(t[0]).forEach((el, i) => ac(el, .4 + i * .1)) });
+      const ci = q('.c-im', k); if (ci && !MOBIL && !AZ) g.to(ci, { xPercent: -30, yPercent: 100, ease: 'none', scrollTrigger: { trigger: k, start: () => 'bottom-=' + innerHeight * .4 + ' bottom', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true } });
       const yurut = adimlar((a, b, yon) => { serit(fb[a], fb[b], yon); silme(fk[a], fk[b], yon); yaziDegis(t[a], t[b]); });
       let git = () => {}; const say = sayac(k, t.length, j => git(j)); git = kademeli(k, t.length, 0, yurut, say);
       if (MOBIL) { if (!AZ) g.fromTo(bu, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: SURE, ease: 'InOut', scrollTrigger: { trigger: bu, start: 'top 82%', once: true } }); kendi(bu, t, git, qa('.say button', k)); }
