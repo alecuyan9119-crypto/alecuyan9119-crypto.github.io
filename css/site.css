@@ -1013,6 +1013,7 @@ html.gk-gel .ac-perde{transition:opacity .9s var(--out)}
   .aco .ac-sekme .yon{opacity:.75}.aco .ac-sekme .yon.acik,.aco .ac-sekme .yon:hover{opacity:1}
   .aco1 .ac-yazi{--ad:calc(var(--u)*196);--el:calc(var(--u)*108);--aust:calc(var(--u)*104)}
   .aco1 .ac-ad>:last-child{margin-top:calc(var(--u)*18)}
+  .aco1 .perde.ac-perde{background-image:linear-gradient(#0a295a00,#0a295a52 58%,#0a295a4d 74%,#0a295a00)}
   .aco1 .aco-ek{margin-top:calc(var(--u)*20);transform:translate(calc(var(--u)*96),0) rotate(-9deg)}
   .aco1 .aco-yazi{margin-top:calc(var(--u)*50)}
   .aco2 .ac-yazi{--ad:calc(var(--u)*256);--el:calc(var(--u)*124);--aust:calc(var(--u)*144)}
