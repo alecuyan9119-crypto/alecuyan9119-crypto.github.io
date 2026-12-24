@@ -18,7 +18,7 @@
   };
 
   T.girisBir = ({ tl, o, usta, g, ilk, mob, basla, bas, ac, kapa }) => {
-    const W = innerWidth, H = innerHeight, K = document.documentElement, logo = document.querySelector('.ust-logo .isaret');
+    const W = innerWidth, H = innerHeight, K = document.documentElement, logo = document.querySelector('.yn-h .isaret') || document.querySelector('.ust-logo .isaret');
     K.classList.add('gk'); g.set(usta, { scale: 1 });
     const perde = getComputedStyle(q(usta, '.perde.ustten')), ton = (perde.backgroundImage.match(/rgba?\([^)]*\)/) || ['rgba(0,0,0,0)'])[0];
     const ek = el('gk-ek'); ek.style.backgroundImage = `linear-gradient(to top,#0000,#00000047),linear-gradient(${ton},${ton})`; usta.append(ek);
