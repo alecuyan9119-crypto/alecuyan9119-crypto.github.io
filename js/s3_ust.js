@@ -4,7 +4,7 @@
   const H = document.documentElement, BAS = .05, ASAGI = 24, YUKARI = 48;
   let sonY = 0, yol = 0, kuruldu = false, mobil = false;
   const dolu = v => H.classList.toggle('ust-dolu', v);
-  const goster = v => { if (v && scrollY >= innerHeight * BAS) dolu(true); H.classList.toggle('ust-gizli', !v); };
+  const goster = v => { if (H.classList.contains('yan1')) { H.classList.remove('ust-dolu', 'ust-gizli'); return; } if (v && scrollY >= innerHeight * BAS) dolu(true); H.classList.toggle('ust-gizli', !v); };
   const bak = () => {
     if (mobil) return;
     const y = Math.max(0, scrollY), d = y - sonY; sonY = y;
