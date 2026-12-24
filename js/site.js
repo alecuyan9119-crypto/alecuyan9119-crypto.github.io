@@ -125,6 +125,10 @@
     const oku = ad => { if (harita[ad] !== undefined) return; harita[ad] = null; const im = new Image();
       im.onload = () => { const c = document.createElement('canvas'); c.width = c.height = N; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0, N, N); const d = x.getImageData(0, 0, N, N).data, o = new Uint8Array(N * N); for (let i = 0; i < o.length; i++) { o[i] = d[i * 4] > 127 ? 1 : 0; } harita[ad] = o; };
       im.src = `/cicek/m/${ad}.png`; };
+    window.TOB.cicekOran = k => { let d = 0; const c = qa('.cicek [data-cicek]').map(e => ({ ad: e.dataset.cicek, r: e.getBoundingClientRect(), b: e.closest('.bolum') })).filter(x => x.r.width && x.r.bottom > k.top && x.r.top < k.bottom && x.r.right > k.left && x.r.left < k.right);
+      if (!c.length) return 0; c.forEach(x => { oku(x.ad); x.alt = x.b ? x.b.getBoundingClientRect() : { top: -1e9, bottom: 1e9 }; });
+      for (let i = 0; i < 4; i++) for (let j = 0; j < 24; j++) { const x = k.left + k.width * (i + .5) / 4, y = k.top + k.height * (j + .5) / 24; if (c.some(({ ad, r, alt }) => { const h = harita[ad]; if (!h || y > alt.bottom || y < alt.top) return false; const u = (x - r.left) / r.width, v = (y - r.top) / r.height; return u >= 0 && u < 1 && v >= 0 && v < 1 && h[(v * N | 0) * N + (u * N | 0)]; })) d++; }
+      return d / 96; };
     const parca = qa('.ust-p').map(el => ({ el, ust: el, acik: false }));
     const bak = () => {
       if (MOBIL || n++ % 6) return;
@@ -591,7 +595,7 @@
       sahneFilmUst(main);
     const fl = q('[data-film]', main); if (fl && window.Film) { window.Film.kur(fl); temizle.push(() => window.Film.sok()); }
       window.TOB.sahneler.kur(main, { q, qa, g, ST, D, MOBIL, AZ, rem, temizle, bas, ac, kapa, grupAc, lenis, kaydirGit });
-      ['ust', 'acilis', 'sahne1', 'sahne2', 'mobil'].forEach(k => { const s = (window.TOB.s3 || {})[k]; s && s.kur && s.kur(main, { q, qa, g, ST, D, MOBIL, AZ, rem, temizle, bas, ac, kapa, grupAc, lenis, kaydirGit, bol, tema, UST: () => temaEl }); });
+      ['ust', 'acilis', 'sahne1', 'sahne2', 'yan', 'mobil'].forEach(k => { const s = (window.TOB.s3 || {})[k]; s && s.kur && s.kur(main, { q, qa, g, ST, D, MOBIL, AZ, rem, temizle, bas, ac, kapa, grupAc, lenis, kaydirGit, bol, tema, UST: () => temaEl }); });
       sahneAkordeon(main);
       sahneParallax(main);
       const alt = window.TOB.sayfalar && window.TOB.sayfalar[main.dataset.sayfa]; if (alt) alt(main, { q, qa, g, ST, D, MOBIL, AZ, rem, temizle, bas, ac, kapa, grupAc, lenis, kaydirGit, kilit });
