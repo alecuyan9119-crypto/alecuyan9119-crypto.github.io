@@ -2,6 +2,7 @@
   'use strict';
   window.TOB_HAZIR = true;
   const H = document.documentElement;
+  if (!H.classList.contains('js') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { H.classList.add('js'); const o = document.querySelector('[data-onyukleme]'); o && o.remove(); }
   const g = window.gsap, ST = window.ScrollTrigger;
   if (!g || !ST || !window.SplitText || !window.CustomEase) { H.classList.remove('js'); return; }
   g.registerPlugin(ST, SplitText, CustomEase);
@@ -426,9 +427,15 @@
       g.timeline({ repeat: -1, repeatDelay: NABIZ_BEKLE }).fromTo(h, { scale: 1, opacity: 1 }, { scale: NABIZ_OLCEK, opacity: 0, duration: NABIZ_SURE, ease: 'In', stagger: NABIZ_ARA });
       const kart = q(`[data-ipucu-k="${p.dataset.ipucu}"]`, main); if (!kart) return;
       const qx = g.quickTo(kart, 'x', { duration: KART_TAKIP, ease: 'power3' }), qy = g.quickTo(kart, 'y', { duration: KART_TAKIP, ease: 'power3' });
-      p.addEventListener('mouseenter', e => { g.set(kart, { x: e.clientX, y: e.clientY }); qx(e.clientX, e.clientX); qy(e.clientY, e.clientY); kart.classList.toggle('solda', e.clientX > innerWidth * ESIK_SOL); kart.classList.add('acik'); });
-      p.addEventListener('mousemove', e => { qx(e.clientX); qy(e.clientY); });
-      p.addEventListener('mouseleave', () => kart.classList.remove('acik'));
+      let sabit = false, y1 = 0; const yk = y => { const b = kart.firstElementChild.offsetHeight / 2 + 16; return Math.min(innerHeight - b, Math.max(b, y)); };
+      const ac = (x, y) => { if (!kart.classList.contains('acik')) { g.set(kart, { x, y: yk(y) }); kart.classList.toggle('solda', x > innerWidth * ESIK_SOL); kart.classList.add('acik'); p.classList.add('acik'); } qx(x); qy(yk(y)); };
+      const kapat = () => { sabit = false; kart.classList.remove('acik'); p.classList.remove('acik'); };
+      p.addEventListener('mouseenter', e => { if (!sabit) ac(e.clientX, e.clientY); });
+      p.addEventListener('mousemove', e => { if (!sabit) ac(e.clientX, e.clientY); });
+      p.addEventListener('mouseleave', () => { if (!sabit) kapat(); });
+      p.addEventListener('click', () => { if (sabit) { kapat(); return; } const r = p.getBoundingClientRect(); ac(r.left + r.width / 2, r.top + r.height / 2); sabit = true; y1 = scrollY; });
+      const dis = e => { if (sabit && !p.contains(e.target)) kapat(); }, kay = () => { if (sabit && Math.abs(scrollY - y1) > 60) kapat(); };
+      document.addEventListener('pointerdown', dis); addEventListener('scroll', kay, { passive: true }); temizle.push(() => { document.removeEventListener('pointerdown', dis); removeEventListener('scroll', kay); });
     });
   }
 
@@ -825,7 +832,7 @@
   });
   (async () => {
     try {
-      await document.fonts.ready;
+      await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))]);
       hoverKur(q('.ust')); hoverKur(q('.cerez')); hoverKur(q('.pencere')); hoverKur(MM);
       const main = q('main#icerik');
       const bekle = onYukleme();

@@ -259,8 +259,9 @@ picture{display:contents}
 .igne-d{position:relative;width:100%;height:100%;border-radius:50%;outline:.75px solid var(--m);outline-offset:-.75px;display:flex;justify-content:center;align-items:center}
 .igne-n{width:calc(var(--u)*6);height:calc(var(--u)*6);border-radius:50%;background:var(--m);display:flex;justify-content:center;align-items:center;transition:width var(--sure-m) var(--out),height var(--sure-m) var(--out)}
 .igne-n svg{width:calc(var(--u)*16);height:calc(var(--u)*16);flex:none;color:var(--lacivert);scale:0;rotate:45deg;transition:scale var(--sure-m) var(--out),rotate var(--sure-m) var(--out)}
-.igne:hover .igne-n{width:calc(var(--u)*32);height:calc(var(--u)*32)}
-.igne:hover .igne-n svg{scale:1;rotate:225deg}
+.igne::after{content:"";position:absolute;inset:calc(var(--u)*-14);border-radius:50%}
+.igne:is(:hover,.acik) .igne-n{width:calc(var(--u)*32);height:calc(var(--u)*32)}
+.igne:is(:hover,.acik) .igne-n svg{scale:1;rotate:225deg}
 .igne-h{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;pointer-events:none}
 .igne-h i{position:absolute;width:calc(var(--u)*32);height:calc(var(--u)*32);border-radius:50%;outline:.75px solid var(--m);outline-offset:-.75px}
 .ipuclari{position:fixed;inset:0;z-index:11000;pointer-events:none}
@@ -927,10 +928,13 @@ html.js .ss-tema>:last-child{margin-top:calc(calc(var(--u)*122) - var(--vh)*.62)
 .ust-ilt::before{clip-path:polygon(0 0,calc(100% - var(--k)) 0,100% var(--k),100% calc(100% - var(--k)),calc(100% - var(--k)) 100%,0 100%)!important}
 .ust-p.cicekte::before,html.no-js .t-acik .ust-talep::before{opacity:1}
 @media (min-width:992px){
-  .ust-s{transition:translate var(--sure-m) var(--out),background-color .25s linear,box-shadow .25s linear}
-  html.ust-dolu .ust-s{background-color:var(--krem);box-shadow:0 1px 0 #17233b1a;transition:translate var(--sure-m) var(--out)}
-  html.ust-dolu .ust-p{--m:var(--lacivert)!important}
-  html.ust-dolu .ust-p::before{display:none}
+  .ust-s{transition:translate .6s cubic-bezier(.22,.8,.24,1)}
+  html.ust-acilis .ust-s{position:absolute;inset:calc(var(--sira) + 2px) 0 auto;transition:none}
+  html.ust-acilis .ust-p{animation:ust-gel .4s linear backwards}
+  @keyframes ust-gel{from{opacity:0}}
+  html.ust-dolu .ust-s{background-color:var(--krem);box-shadow:0 1px 0 #17233b1a}
+  html.ust-dolu:not(.yan1) .ust-p{--m:var(--lacivert)!important}
+  html.ust-dolu:not(.yan1) .ust-p::before{display:none}
 }
 @media (max-width:991px){
   .ust-s{--sira:calc(var(--u)*72);gap:0}
@@ -1077,8 +1081,8 @@ html:not(.js) .ln-ic{position:relative;inset:auto;flex:1;padding:calc(var(--u)*1
   html.yan1 .ust-p{transition:opacity .35s linear}
   html.yan1 .ust-p:not(.ust-logo)::before{display:none}
   html.yan1 .ust-p.cekil,.yn-c.cekil,html:not(.yan1) .yn-c{opacity:0;pointer-events:none}
-  html.yan1 .ust-p{animation:yn-gel .7s var(--out) backwards}
-  @keyframes yn-gel{from{opacity:0}}
+  html.yan1 .ust-p,html.yan1 .yn-c{animation:ust-gel .8s linear backwards}
+  html.yan-git .ust-p,html.yan-git .yn-c{opacity:0!important;transition:opacity .28s linear!important}
   html.yan1 .ust-s .l1,html.yan1 .halka,html.yan1 .ust-logo .isaret::before,.yn-c i,.yn-n{transition:color .35s linear,background-color .35s linear}
   html.yan1 .ust-logo{position:fixed;left:var(--kenar);top:var(--kenar);width:var(--sut);height:var(--sut);transform:none;display:flex;align-items:center;justify-content:center}
   html.yan1 .ust-logo::after{inset:0}

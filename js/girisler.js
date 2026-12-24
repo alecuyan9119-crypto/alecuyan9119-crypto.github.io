@@ -54,7 +54,7 @@
     tl.add(() => { K.classList.add('gk-gel'); K.classList.remove('gk'); }, IN + .05 + UC).to(k, { opacity: 0, duration: .5, ease: 'none' }, IN + .05 + UC).add(basla, IN + 1.5).to({}, { duration: 1 }, IN + 1.9);
     if (!ilk) tl.timeScale(1.7);
     tl.pause(); const im = q(usta, '.ac-gun img');
-    Promise.race([Promise.all([im.decode().catch(() => {}), document.fonts.load('100px ' + getComputedStyle(the).fontFamily).catch(() => {})]), new Promise(r => setTimeout(r, 5000))]).then(() => { if (mob && W >= 600 && im.naturalWidth) ek.style.backgroundColor = kenarTonu(im); yerles(); [the, bod].forEach(bas); g.set([the, bod], { visibility: 'inherit' }); g.to(o.querySelector('.oy-z'), { opacity: 0, duration: .5, ease: 'Out' }); tl.play(); });
+    Promise.race([Promise.all([im.decode().catch(() => {}), document.fonts.load('100px ' + getComputedStyle(the).fontFamily).catch(() => {})]), new Promise(r => setTimeout(r, 3000))]).then(() => { if (mob && W >= 600 && im.naturalWidth) ek.style.backgroundColor = kenarTonu(im); yerles(); [the, bod].forEach(bas); g.set([the, bod], { visibility: 'inherit' }); g.to(o.querySelector('.oy-z'), { opacity: 0, duration: .5, ease: 'Out' }); tl.play(); });
     return () => { K.classList.remove('gk'); ek.remove(); setTimeout(() => K.classList.remove('gk-gel'), 1400); };
   };
 
