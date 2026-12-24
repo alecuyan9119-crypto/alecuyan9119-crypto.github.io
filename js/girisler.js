@@ -18,7 +18,7 @@
   };
 
   T.girisBir = ({ tl, o, usta, g, ilk, mob, basla, bas, ac, kapa }) => {
-    const W = innerWidth, H = innerHeight, K = document.documentElement, logo = document.querySelector('.yn-h .isaret') || document.querySelector('.ust-logo .isaret');
+    const W = innerWidth, H = innerHeight, K = document.documentElement, menuLogo = document.querySelector('.ust-logo .isaret');
     K.classList.add('gk'); g.set(usta, { scale: 1 });
     const perde = getComputedStyle(q(usta, '.perde.ustten')), ton = (perde.backgroundImage.match(/rgba?\([^)]*\)/) || ['rgba(0,0,0,0)'])[0];
     const ek = el('gk-ek'); ek.style.backgroundImage = `linear-gradient(to top,#0000,#00000047),linear-gradient(${ton},${ton})`; usta.append(ek);
@@ -46,7 +46,7 @@
     const IN = 3.35, UC = 1.75;
     tl.to(usta, { y: 0, duration: 2.1, ease: 'InOut' }, IN).add(() => { kapa(the, 0); kapa(bod, .05); }, IN - .1);
     const n = { x: 0, y: 0, s: 0 }, ucus = () => {
-      const r = logo.getBoundingClientRect(), hb = parseFloat(getComputedStyle(logo, '::before').height), s1 = hb / b, s = Math.pow(s1, n.s);
+      const logo = document.querySelector('.yan .isaret') || menuLogo, r = logo.getBoundingClientRect(), hb = parseFloat(getComputedStyle(logo, '::before').height), s1 = hb / b, s = Math.pow(s1, n.s);
       const hx = r.left + r.width / 2 - (x0 + 64.5 * s0), ust = y0 + (r.top + r.height / 2 - hb / 2 - y0) * n.y;
       k.style.transform = `translate3d(${(hx * n.x).toFixed(2)}px,${(ust + b * s / 2 - y0 - b / 2).toFixed(2)}px,0) scale(${s.toFixed(5)})`;
     };
