@@ -2,7 +2,6 @@
 .ilt-kutu{position:relative;z-index:0;overflow:clip;background:var(--gok)}
 .ilt{position:relative}
 .ilt-ad{grid-column:3/9}
-@media (min-width:992px){.ilt>.b64.yalniz-masa{height:calc(var(--u)*120)}}
 .ilt-n{grid-area:1/2/2/4;align-self:end;position:relative;z-index:1;padding-bottom:calc(var(--u)*64)}
 .ilt-e,.ilt-a,.ilt-t{z-index:1;grid-row:1;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
 .ilt-e{grid-column:2/4}

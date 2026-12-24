@@ -81,7 +81,7 @@
   function dokuHazirla() {
     if (dokuSoz) return dokuSoz;
     dokuSoz = Promise.all(KAYNAK.map(function (u) {
-      return new Promise(function (ok, red) { var i = new Image(); i.decoding = 'async'; i.onload = function () { ok(i); }; i.onerror = red; i.src = u; });
+      return new Promise(function (ok, red) { var n = 0; (function dene() { var i = new Image(); i.decoding = 'async'; i.onload = function () { ok(i); }; i.onerror = function () { if (n++ < 3) setTimeout(dene, 600 * n * n); else red(); }; i.src = n ? u + '?y=' + n : u; })(); });
     })).then(function (l) {
       var W = 1024, H = 512, c = document.createElement('canvas'); c.width = W; c.height = H;
       var x = c.getContext('2d', { willReadFrequently: true });
