@@ -633,17 +633,17 @@
     ctx.add(() => {
       const alanlar = qa('[data-zemin]', main), sira = q('[data-ust-sira]'), kay = sira ? sira.getBoundingClientRect().top : 0;
       temaEl.forEach(el => {
-        const r = el.getBoundingClientRect(); if (!r.width) return; const cx = r.left + r.width / 2 + (el.dataset.serit !== undefined ? 2 : 0), cy = r.top + r.height / 2 - (sira && sira.contains(el) ? kay : 0);
+        const r = el.getBoundingClientRect(); if (!r.width) return; const cx = r.left + r.width / 2, cy = r.top + r.height / 2 - (sira && sira.contains(el) ? kay : 0);
         alanlar.forEach(a => {
           const ar = a.getBoundingClientRect(); if (!ar.width || !ar.height || cx < ar.left || cx > ar.right) return;
-          const bant = el.dataset.serit !== undefined, arka = a.dataset.kemer; let bas = `top top+=${cy}`;
+          const arka = a.dataset.kemer; let bas = `top top+=${cy}`;
           if (arka) {
-            const R = ar.width / 2, x = bant ? 0 : Math.max(0, Math.abs(cx - ar.left - R) - r.width * .3);
+            const R = ar.width / 2, x = Math.max(0, Math.abs(cx - ar.left - R) - r.width * .3);
             bas = `top+=${R - Math.sqrt(Math.max(0, R * R - x * x))} top+=${cy}`;
           }
           ST.create({ trigger: a, start: bas, end: `bottom top+=${cy}`, onToggle: s => {
             const z = s.isActive ? a.dataset.zemin : arka && s.direction < 0 ? arka : ''; if (!z) return;
-            tema(el, z); if (bant) window.TOB.ustDuz = s.isActive && a.dataset.duz !== undefined;
+            tema(el, z);
           } });
         });
       });
