@@ -1073,11 +1073,12 @@ html:not(.js) .ln-ekran{position:relative;height:auto;min-height:var(--vh);displ
 html:not(.js) .ln-ic{position:relative;inset:auto;flex:1;padding:calc(var(--u)*120) var(--kenar) calc(var(--u)*56)}
 .halka,.yn-c{display:none}
 @media (min-width:992px){
-  html.yan1{--ysut:calc(var(--sut) + calc(var(--u)*24))}
   html.yan1 .ust-s{height:0;padding:0;transition:none;translate:none!important;background:none!important;box-shadow:none!important}
   html.yan1 .ust-p{transition:opacity .35s linear}
   html.yan1 .ust-p:not(.ust-logo)::before{display:none}
-  html.yan1 .ust-p.cekil,.yn-c.cekil{opacity:0;pointer-events:none}
+  html.yan1 .ust-p.cekil,.yn-c.cekil,html:not(.yan1) .yn-c{opacity:0;pointer-events:none}
+  html.yan1 .ust-p{animation:yn-gel .7s var(--out) backwards}
+  @keyframes yn-gel{from{opacity:0}}
   html.yan1 .ust-s .l1,html.yan1 .halka,html.yan1 .ust-logo .isaret::before,.yn-c i,.yn-n{transition:color .35s linear,background-color .35s linear}
   html.yan1 .ust-logo{position:fixed;left:var(--kenar);top:var(--kenar);width:var(--sut);height:var(--sut);transform:none;display:flex;align-items:center;justify-content:center}
   html.yan1 .ust-logo::after{inset:0}
@@ -1094,10 +1095,7 @@ html:not(.js) .ln-ic{position:relative;inset:auto;flex:1;padding:calc(var(--u)*1
   .yn-c i{position:absolute;left:50%;width:1px;margin-left:-.5px;background:currentColor}
   .yn-c i.alt{opacity:.4}
   .yn-n{position:absolute;top:0;left:0;width:calc(var(--u)*48);height:calc(var(--u)*48);margin-top:calc(var(--u)*-24);display:flex;align-items:center;justify-content:center;font-family:"Etiket",sans-serif;font-weight:700;font-size:calc(var(--u)*13);letter-spacing:.08em;text-indent:.08em;font-variant-numeric:tabular-nums;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
-  html.yan1 .ac-yazi{--ust:var(--kenar)}
-  html.yan1 .ac-ad>:first-child{left:0;right:0;text-align:center}
-  html.yan1 .ac-sol{left:var(--ysut)}
-  html.yan1 .ln-ic{left:calc(var(--kenar) + var(--ysut))}
+  html.yan-var .ln-ic{left:calc(var(--kenar) + var(--sut) + calc(var(--u)*24))}
 }
 .mmenu{--sira:calc(var(--u)*72);position:fixed;z-index:1100;inset:0;visibility:hidden;pointer-events:none;transition:visibility 0s .5s}
 .mm-o{position:absolute;inset:0;background:#17233b99;opacity:0;transition:opacity .5s var(--out)}

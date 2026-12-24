@@ -35,8 +35,9 @@
 
   T.s3.yan = {
     kur(main, { q, qa, g, MOBIL, AZ, temizle, lenis, kaydirGit }) {
-      const ana = !MOBIL && main.dataset.sayfa === 'ana'; H.classList.toggle('yan1', ana); if (!ana) return;
-      H.classList.remove('ust-dolu', 'ust-gizli');
+      const ana = !MOBIL && main.dataset.sayfa === 'ana'; H.classList.toggle('yan-var', ana); H.classList.remove('yan1'); if (!ana) return;
+      const ad = q('.ac-ad>:last-child', main);
+      const gecis = () => { const v = ad.getBoundingClientRect().bottom < 0; if (v === H.classList.contains('yan1')) return; H.classList.toggle('yan1', v); H.classList.remove('ust-dolu', 'ust-gizli'); if (!v) parca.forEach(p => { p.e.classList.remove('cekil'); p.e.style.removeProperty('--m'); p.temiz = 9; }); else bak(); };
       const logo = q('.ust-logo'); logo.insertAdjacentHTML('beforeend', HALKA); const halka = logo.lastElementChild;
       const yol = document.createElement('div'); yol.className = 'yn-c'; yol.setAttribute('aria-hidden', 'true'); yol.innerHTML = '<i class="ust"></i><span class="yn-n">00</span><i class="alt"></i>'; document.body.append(yol);
       const [ust, tut, alt] = yol.children, bolumler = qa('.bolum', main), parca = [...['.ust-logo', '.ust-konut', '.ust-talep', '.ust-ilt'].map(s => q(s)), yol].map(e => ({ e, temiz: 9 }));
@@ -45,6 +46,7 @@
       const surukle = e => { const r = yol.getBoundingClientRect(); kaydirGit(kis((e.clientY - r.top) / r.height) * (H.scrollHeight - innerHeight), { duration: 2.2 }); };
       tut.addEventListener('pointerdown', e => { sur = true; tut.setPointerCapture(e.pointerId); e.preventDefault(); }); tut.addEventListener('pointermove', e => { if (sur) surukle(e); }); ['pointerup', 'pointercancel'].forEach(t => tut.addEventListener(t, () => { sur = false; }));
       const bak = () => {
+        if (!H.classList.contains('yan1')) return;
         const v = lenis ? lenis.velocity * 8 : 0;
         parca.forEach(p => {
           const r = p.e.getBoundingClientRect(), c = p.e === yol, m = acikZemin(kis(r.left + r.width / 2, 1, innerWidth - 2), kis(r.top + r.height / 2, 1, innerHeight - 2)) ? 'var(--lacivert)' : 'var(--krem)', k = { left: r.left - 6, right: r.right + 6, top: r.top - 8 + Math.min(0, v), bottom: r.bottom + 8 + Math.max(0, v), width: r.width + 12 }; k.height = k.bottom - k.top;
@@ -55,11 +57,11 @@
       };
       const adim = (t, dt) => {
         if (!AZ) { const v = lenis ? lenis.velocity : 0; if (Math.abs(v) > .1) yon = Math.sign(v); hiz += (30 + 10 * Math.abs(v) - hiz) * Math.min(1, dt / (Math.abs(v) > .1 ? 75 : 300)); a += yon * hiz * dt / 1000; halka.style.transform = `rotate(${a.toFixed(2)}deg)`; }
-        if (scrollY !== y0) { y0 = scrollY; ciz(); }
+        if (scrollY !== y0) { y0 = scrollY; gecis(); ciz(); }
         if (++sayac % 5 === 0) bak();
       };
       const olc = () => { y0 = -1; }; g.ticker.add(adim); addEventListener('resize', olc); document.fonts.ready.then(olc);
-      temizle.push(() => { g.ticker.remove(adim); removeEventListener('resize', olc); halka.remove(); yol.remove(); parca.forEach(p => { p.e.classList.remove('cekil'); p.e.style.removeProperty('--m'); }); H.classList.remove('yan1'); });
+      temizle.push(() => { g.ticker.remove(adim); removeEventListener('resize', olc); halka.remove(); yol.remove(); parca.forEach(p => { p.e.classList.remove('cekil'); p.e.style.removeProperty('--m'); }); H.classList.remove('yan1', 'yan-var'); });
     },
   };
 })();
