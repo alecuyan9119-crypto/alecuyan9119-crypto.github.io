@@ -1,0 +1,56 @@
+.ilt-b{position:relative}
+.ilt-kutu{position:relative;z-index:0;overflow:clip;background:var(--gok)}
+.ilt{position:relative}
+.ilt-ad{grid-column:3/9}
+.ilt-n{grid-area:1/2/2/4;align-self:end;position:relative;z-index:1;padding-bottom:calc(var(--u)*64)}
+.ilt-e,.ilt-a,.ilt-t{z-index:1;grid-row:1;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
+.ilt-e{grid-column:2/4}
+.ilt-a{grid-column:5/7;padding:0 calc(var(--u)*48)}
+.ilt-t{grid-column:8/10}
+.ilt-s,.ilt-d{z-index:2;grid-row:1;align-self:center;display:flex;flex-direction:column;align-items:center;position:relative}
+.ilt-s{grid-column:2/4}
+.ilt-d{grid-column:8/10}
+.ilt-s .sosyal a:not(:last-child)::after{width:calc(var(--u)*4);left:50%;right:auto;margin-left:calc(var(--u)*-2)}
+.hrt{z-index:0;grid-area:1/1/2/11;margin:0 calc(var(--kenar)*-1);position:relative}
+.hrt-k{position:relative;width:100%}
+.hrt-c{display:block;width:100%;height:auto;overflow:visible;color:var(--m)}
+.hrt-hat{fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round}
+.hrt-hat .kiyi{stroke-width:1.2;opacity:.42}
+.hrt-hat .ic{stroke-width:1;opacity:.3}
+.hrt-hat .ana{stroke-width:3.2;opacity:.32}
+.hrt-bina{fill:currentColor;opacity:.24}
+.hrt-yer{fill:currentColor;opacity:.62}
+.hrt-yer text{font-family:"Etiket",sans-serif;font-weight:700;font-size:9.5px;letter-spacing:.048em;text-transform:uppercase}
+.hrt-pin{position:absolute;width:calc(var(--u)*16);height:calc(var(--u)*16);margin:calc(var(--u)*-8) 0 0 calc(var(--u)*-8)}
+.hrt-kart{position:absolute;right:calc(var(--u)*-18);bottom:calc(var(--u)*8);display:flex;align-items:center;gap:calc(var(--u)*16);padding:calc(var(--u)*12) calc(var(--u)*12) calc(var(--u)*20) calc(var(--u)*24);background:var(--lacivert);white-space:nowrap;clip-path:polygon(0 0,100% 0,100% calc(100% - calc(var(--u)*8)),calc(100% - calc(var(--u)*18)) calc(100% - calc(var(--u)*8)),calc(100% - calc(var(--u)*26)) 100%,calc(100% - calc(var(--u)*34)) calc(100% - calc(var(--u)*8)),0 calc(100% - calc(var(--u)*8)))}
+.hrt-y{display:flex;flex-direction:column;align-items:flex-end;gap:calc(var(--u)*4)}
+.hrt-y .yon-t{text-align:right}
+.hrt-i{width:calc(var(--u)*28);height:calc(var(--u)*28)}
+.hrt-i::before{width:calc(var(--u)*10.2);height:calc(var(--u)*32)}
+@media (max-width:991px){
+  .ilt-ad{grid-column:1/5}
+  .ilt-e{grid-area:1/1/2/5}
+  .ilt-t{grid-area:2/1/3/5}
+  .ilt-a{grid-area:3/1/4/5;padding:0}
+  .ilt-e,.ilt-t,.ilt-a{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:calc(var(--u)*24);grid-auto-rows:minmax(calc(var(--u)*64),auto);align-items:center;text-align:left;border-top:1px solid #17233b33}
+  .ilt-a{border-bottom:1px solid #17233b33;margin-bottom:calc(var(--u)*48)}
+  .ilt-t::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#17233b33}
+  :is(.ilt-e,.ilt-t,.ilt-a)>[class^=b]{display:none}
+  :is(.ilt-e,.ilt-t,.ilt-a) .l1{text-align:left;font-size:calc(var(--u)*12)}
+  :is(.ilt-e,.ilt-t,.ilt-a) .yon{position:relative;justify-self:end}
+  :is(.ilt-e,.ilt-t,.ilt-a) .yon::after{content:"";position:absolute;inset:calc(50% - 22px) calc(var(--u)*-8)}
+  :is(.ilt-e,.ilt-t,.ilt-a) .yon-t{text-align:right;font-size:calc(var(--u)*16);line-height:calc(var(--u)*22);font-weight:400;letter-spacing:-.02em;text-transform:none}
+  .ilt-a .yon{max-width:calc(var(--u)*240);padding:calc(var(--u)*12) 0}
+  .ilt-a .tek{white-space:nowrap}
+  .hrt{grid-area:1/1/2/5;margin:0 -73rem 0 -61rem}
+  .hrt-c{-webkit-mask:linear-gradient(#000 72%,#0000 99%);mask:linear-gradient(#000 72%,#0000 99%)}
+  .ilt-s{grid-area:2/1/3/2}
+  .ilt-s .sosyal a{width:max(calc(var(--u)*44),44px);height:max(calc(var(--u)*44),44px);justify-content:center;align-items:center;padding:0}
+  .ilt-d{grid-area:2/2/3/5}
+  .ilt-n{grid-area:3/1/4/5;padding:calc(var(--u)*48) 0 calc(var(--u)*200)}
+  .hrt-kart{right:auto;left:calc(var(--u)*-18);flex-direction:row-reverse;padding:calc(var(--u)*12) calc(var(--u)*16) calc(var(--u)*20) calc(var(--u)*12);clip-path:polygon(0 0,100% 0,100% calc(100% - calc(var(--u)*8)),calc(var(--u)*34) calc(100% - calc(var(--u)*8)),calc(var(--u)*26) 100%,calc(var(--u)*18) calc(100% - calc(var(--u)*8)),0 calc(100% - calc(var(--u)*8)))}
+  .hrt-y{align-items:flex-start}.hrt-y .yon-t{text-align:left}
+  .hrt-yer text{font-size:13px}
+  .hrt-gen{display:none}
+}
+@media (max-width:991px){.ilt-ad .h1{font-size:calc(var(--u)*148);line-height:.84}.ilt-kutu .ilt>.b96{height:calc(var(--u)*40)}}
