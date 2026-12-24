@@ -27,6 +27,7 @@
       g.fromTo(im, { y: () => -a * pay() }, { y: () => -b * pay(), ease: 'none', scrollTrigger: { trigger: mm, start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true } });
       const kes = s => { const [yol, w] = pencereler((s.progress * (s.end - s.start)) / innerHeight); f.style.clipPath = yol; f.style.setProperty('--ln-golge', w.toFixed(3)); };
       ST.create({ trigger: mm, start: 'top bottom', end: () => '+=' + (ACILMA + KAPANMA + BUYUME) * innerHeight, invalidateOnRefresh: true, onUpdate: kes, onRefresh: kes }); temizle.push(() => { f.style.clipPath = ''; });
+      g.delayedCall(1.5, () => [im, ...qa('[data-im] img', main)].forEach(x => { if (x.loading === 'lazy' && x.offsetWidth) x.loading = 'eager'; }));
       const p = qa('[data-par]', mm), r = q('[data-ln-r]', mm), rp = qa('[data-par]', r), yazi = p.filter(el => !r.contains(el));
       p.forEach(bas); g.set(p, { visibility: 'inherit' });
       ST.create({ trigger: mm, start: yer(BAS), invalidateOnRefresh: true, onEnter: () => sirala(yazi), onLeaveBack: () => yazi.forEach(el => kapa(el)) });
