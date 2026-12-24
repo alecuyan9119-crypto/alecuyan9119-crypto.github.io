@@ -8,15 +8,11 @@
   const kis = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), iki = n => String(n).padStart(2, '0');
   const el = (cls, ic = '', et = 'div') => { const e = document.createElement(et); e.className = cls; e.innerHTML = ic; return e; };
 
-  const logo = document.querySelector('.ust-logo');
-  if (no === 1 && logo) {
-    logo.classList.add('yan-halkali'); document.body.append(logo);
-    logo.insertAdjacentHTML('afterbegin', '<svg class="yan-halka" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="yan-yol" d="M60 60m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0"/></defs><text><textPath href="#yan-yol" textLength="314.16" lengthAdjust="spacing" lang="en">The One Bodrum · Yalıkavak · Bodrum · </textPath></text></svg>');
-  }
+  const HALKA = '<div class="yan-halkali" data-ton><svg class="yan-halka" viewBox="0 0 120 120"><defs><path id="yan-yol" d="M60 60m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0"/></defs><text><textPath href="#yan-yol" textLength="314.16" lengthAdjust="spacing" lang="en">The One Bodrum · Yalıkavak · Bodrum · </textPath></text></svg><span class="isaret"></span></div>';
 
   function acikZemin(x, y) {
     for (const e of document.elementsFromPoint(x, y)) {
-      if (e.closest('.yan,.yan-halkali,.ust-s')) continue;
+      if (e.closest('.yan,.ust-s')) continue;
       if (e.matches('.ndn-giris')) { const r = e.getBoundingClientRect(), c = r.width / 2, dx = x - r.left - c; if (y > r.top + c - Math.sqrt(Math.max(0, c * c - dx * dx))) return true; continue; }
       const mim = e.closest('.mim-b'); if (mim) return +getComputedStyle(mim.querySelector('.ln-p')).opacity < .45;
       if (e.matches('.bolum.t-gok,.bolum.t-acik')) return true;
@@ -43,18 +39,18 @@
   T.s3.yan = {
     kur(main, { q, qa, g, MOBIL, AZ, temizle, lenis, kaydirGit }) {
       if (MOBIL) return;
-      const ana = main.dataset.sayfa === 'ana', halka = q('.yan-halka'), tonlu = [];
-      let kok = null, ciz = () => {}, kutu = null;
+      const ana = main.dataset.sayfa === 'ana', tonlu = []; if (no === 1) H.classList.toggle('yan1', ana);
+      let kok = null, halka = null, ciz = () => {};
       const bolumler = qa('.bolum', main), son = q('#alt', main) || q('[data-alt]', main), bit = no === 1 ? son : q('.dgr-b', main) || son;
       const yerler = ana ? BOL.map(([ad, s]) => ({ ad, el: q(s, main) })).filter(b => b.el) : [];
       const olc = () => { const v = innerHeight; yerler.forEach(b => { b.ust = b.el.getBoundingClientRect().top + scrollY; }); yerler.forEach((b, i) => { b.bas = b.ust - v * .5; b.son = i + 1 < yerler.length ? yerler[i + 1].ust - v * .5 : (bit ? bit.getBoundingClientRect().top + scrollY : H.scrollHeight - v) - v * .9; }); };
       const git = i => { olc(); kaydirGit(yerler[i].ust + 2, { duration: 2.6 }); };
 
       if (ana && no === 1) {
-        kok = el('yan y1', '<span class="y1-c" data-ton></span><span class="y1-n" data-ton><b>00</b></span><span class="y1-c" data-ton></span>'); kok.setAttribute('aria-hidden', 'true');
-        const [ust, tut, alt] = kok.children, say = tut.firstChild; let sur = false;
-        ciz = () => { const boy = kok.clientHeight, p = kis(scrollY / (H.scrollHeight - innerHeight)), y = boy * p, bosluk = boy * .075; say.textContent = iki(Math.round(p * 100)); tut.style.transform = `translateY(${y}px)`; ust.style.top = 0; ust.style.height = Math.max(0, y - bosluk) + 'px'; alt.style.top = Math.min(boy, y + bosluk) + 'px'; alt.style.height = Math.max(0, boy - y - bosluk) + 'px'; alt.style.opacity = .35; };
-        const surukle = e => { const r = kok.getBoundingClientRect(); kaydirGit(kis((e.clientY - r.top) / r.height) * (H.scrollHeight - innerHeight), { duration: 2.2 }); };
+        kok = el('yan y1', HALKA + '<div class="y1-y"><span class="y1-c" data-ton></span><span class="y1-n" data-ton><b>00</b></span><span class="y1-c" data-ton></span></div>'); kok.setAttribute('aria-hidden', 'true');
+        halka = kok.querySelector('.yan-halka'); const yol = kok.lastChild, [ust, tut, alt] = yol.children, say = tut.firstChild; let sur = false;
+        ciz = () => { const boy = yol.clientHeight, p = kis(scrollY / (H.scrollHeight - innerHeight)), y = boy * p, bosluk = boy * .075; say.textContent = iki(Math.round(p * 100)); tut.style.transform = `translateY(${y}px)`; ust.style.top = 0; ust.style.height = Math.max(0, y - bosluk) + 'px'; alt.style.top = Math.min(boy, y + bosluk) + 'px'; alt.style.height = Math.max(0, boy - y - bosluk) + 'px'; alt.style.opacity = .35; };
+        const surukle = e => { const r = yol.getBoundingClientRect(); kaydirGit(kis((e.clientY - r.top) / r.height) * (H.scrollHeight - innerHeight), { duration: 2.2 }); };
         tut.addEventListener('pointerdown', e => { sur = true; tut.setPointerCapture(e.pointerId); e.preventDefault(); }); tut.addEventListener('pointermove', e => { if (sur) surukle(e); });
         ['pointerup', 'pointercancel'].forEach(t => tut.addEventListener(t, () => { sur = false; }));
       }
@@ -74,16 +70,17 @@
         ciz = () => { let s = 0; yerler.forEach((b, i) => { const p = kis((scrollY - b.bas) / (b.son - b.bas)); if (scrollY >= b.bas) s = i; dik[i].setAttribute('y1', (TAB + (bas0[i] - TAB) * kis(p / .72)).toFixed(1)); yay[i].style.strokeDashoffset = (1.05 * (1 - kis((p - .6) / .4))).toFixed(4); }); l.forEach((x, i) => x.classList.toggle('simdi', i === s)); };
       }
       if (kok) { document.body.append(kok); tonlu.push(...kok.querySelectorAll('[data-ton]')); }
-      if (halka) tonlu.push(logo);
 
       const KREM = 'var(--krem)', LAC = 'var(--lacivert)';
       let y0 = -1, sayac = 0, a = 0, hiz = 30, yon = 1, temizK = 0, cekili = false;
       const bak = () => {
-        tonlu.forEach(t => { const r = t.getBoundingClientRect(); if (!r.height) return; const v = acikZemin(kis(r.left + r.width / 2, 1, innerWidth - 2), kis(r.top + r.height / 2, 1, innerHeight - 2)) ? LAC : KREM; if (t === logo) { t.style.setProperty('--ton', v); if (!H.classList.contains('ust-dolu')) t.style.setProperty('--m', v); } else t.style.color = v; });
+        tonlu.forEach(t => { const r = t.getBoundingClientRect(); if (!r.height) return; const v = acikZemin(kis(r.left + r.width / 2, 1, innerWidth - 2), kis(r.top + r.height / 2, 1, innerHeight - 2)) ? LAC : KREM; t.style.color = v; });
         if (!kok) return;
-        const r = kok.getBoundingClientRect(), pay = 10, d = no === 1 ? r.width * .32 : 0; kutu = { left: r.left + d - pay - (no > 1 ? 40 : 0), right: r.right - d + pay + (no > 1 ? 0 : 40), top: r.top - pay, bottom: r.bottom + pay };
-        kok.classList.toggle('acik', scrollY > innerHeight * (no === 1 ? -1 : .75) && !(bit && bit.getBoundingClientRect().top < innerHeight * .72));
-        const v = yaziVar(kutu, bolumler) || (no > 1 && T.cicekOran && T.cicekOran(r) > (cekili ? .12 : .3)); cekili = v; temizK = v ? 0 : temizK + 1; if (v) kok.classList.add('cekil'); else if (temizK > 5) kok.classList.remove('cekil');
+        const r = kok.getBoundingClientRect(), pay = 10, kutular = no === 1
+          ? [...kok.children].map((e, i) => { const c = e.getBoundingClientRect(), d = i ? c.width * .32 : 0; return { left: c.left + d - pay, right: c.right - d + pay, top: c.top - pay, bottom: c.bottom + pay }; })
+          : [{ left: r.left - pay - 40, right: r.right + pay, top: r.top - pay, bottom: r.bottom + pay }];
+        kok.classList.toggle('acik', scrollY > (no === 1 && yerler[0] ? yerler[0].bas : innerHeight * .75) && !(bit && bit.getBoundingClientRect().top < innerHeight * .72));
+        const v = kutular.some(k => yaziVar(k, bolumler)) || (no > 1 && T.cicekOran && T.cicekOran(r) > (cekili ? .12 : .3)); cekili = v; temizK = v ? 0 : temizK + 1; if (v) kok.classList.add('cekil'); else if (temizK > 5) kok.classList.remove('cekil');
       };
       const adim = (t, dt) => {
         if (halka && !AZ) { const v = lenis ? lenis.velocity : 0; if (Math.abs(v) > .1) yon = Math.sign(v); hiz += (30 + 10 * Math.abs(v) - hiz) * Math.min(1, dt / (Math.abs(v) > .1 ? 300 : 1200) * 4); a += yon * hiz * dt / 1000; halka.style.transform = `rotate(${a.toFixed(2)}deg)`; }
