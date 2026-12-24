@@ -1100,6 +1100,7 @@ html:not(.js) .ln-ic{position:relative;inset:auto;flex:1;padding:calc(var(--u)*1
   .yn-c i.alt{opacity:.4}
   .yn-n{position:absolute;top:0;left:0;width:calc(var(--u)*48);height:calc(var(--u)*48);margin-top:calc(var(--u)*-24);display:flex;align-items:center;justify-content:center;font-family:"Etiket",sans-serif;font-weight:700;font-size:calc(var(--u)*13);letter-spacing:.08em;text-indent:.08em;font-variant-numeric:tabular-nums;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
   html.yan-var .ln-ic{left:calc(var(--kenar) + var(--sut) + calc(var(--u)*24))}
+  html.yan-var .ab-u{padding-left:calc(var(--sut) + calc(var(--u)*24))}
 }
 .mmenu{--sira:calc(var(--u)*72);position:fixed;z-index:1100;inset:0;visibility:hidden;pointer-events:none;transition:visibility 0s .5s}
 .mm-o{position:absolute;inset:0;background:#17233b99;opacity:0;transition:opacity .5s var(--out)}
