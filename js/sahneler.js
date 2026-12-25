@@ -238,7 +238,9 @@
     (() => {
       const k = q('[data-kp]', main); if (!k) return;
       const b = q('[data-kp-b]', k), pn = q('[data-kp-panel]', k), cc = q('.c-kp', k);
-      g.to(b, { opacity: 0, y: () => -8 * rem(), ease: 'none', scrollTrigger: { trigger: pn, start: MOBIL ? 'top 56%' : 'top 92%', end: MOBIL ? 'top 32%' : 'top 45%', scrub: true, invalidateOnRefresh: true } });
+      g.to(b, { opacity: 0, y: () => -8 * rem(), ease: 'none', scrollTrigger: { trigger: pn, start: MOBIL ? 'top 42%' : 'top bottom', end: MOBIL ? 'top 22%' : 'top 74%', scrub: true, invalidateOnRefresh: true } });
+      const yz = qa('[data-par]', b); if (!AZ) yz.forEach(bas); g.set(yz, { visibility: 'inherit' });
+      if (!AZ) ST.create({ trigger: k, start: MOBIL ? 'top 92%' : 'top 50%', once: true, onEnter: () => yz.forEach(el => { const t = ac(el, 0); t && t.timeScale && t.timeScale(1.9); }) });
       cc && !MOBIL && g.fromTo(cc, { xPercent: 45 }, { xPercent: 0, ease: 'none', scrollTrigger: { trigger: k, start: 'top 80%', end: 'top top', scrub: .5 } });
       if (MOBIL) { const l = [['.kp-sol .a2', 'a'], ['.kp-sol .h5', 'p'], ['.kp-sol .l1', 'p']].map(([s, t]) => { const e = q(s, k); e.dataset.par = t; return e; }); l.forEach(bas); g.set(l, { visibility: 'inherit' }); ST.create({ trigger: l[0], start: 'top 82%', once: true, onEnter: () => l.forEach((el, i) => ac(el, i * .25)) }); }
       const f = q('[data-form]', k); f && window.TOB.formKur(f, pn);

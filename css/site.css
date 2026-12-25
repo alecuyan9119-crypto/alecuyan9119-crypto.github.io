@@ -872,7 +872,7 @@ html.js .ss-tema>:last-child{margin-top:calc(calc(var(--u)*122) - var(--vh)*.62)
 .kp-b .h1{font-size:calc(var(--u)*208);white-space:nowrap}
 .kp-b .c1{margin-bottom:calc(var(--u)*8)}
 .c-kp{right:calc(var(--u)*-110);bottom:calc(var(--u)*-110);width:calc(var(--u)*760);height:calc(var(--u)*760)}
-.kp-panel{position:relative;z-index:3;width:calc(var(--u)*1096);margin:calc(var(--vh)*0.4) auto calc(var(--u)*120);min-height:calc(var(--u)*600);padding:calc(var(--u)*72) calc(var(--u)*72) calc(var(--u)*64);background:var(--murdum);color:var(--m);display:flex;justify-content:space-between;gap:calc(var(--u)*64)}
+.kp-panel{position:relative;z-index:3;width:calc(var(--u)*1096);margin:calc(var(--vh)*1) auto calc(var(--u)*120);min-height:calc(var(--u)*600);padding:calc(var(--u)*72) calc(var(--u)*72) calc(var(--u)*64);background:var(--murdum);color:var(--m);display:flex;justify-content:space-between;gap:calc(var(--u)*64)}
 .kp-panel .cerceve{inset:calc(var(--u)*12)}
 .kp-sol{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:calc(var(--u)*32);position:relative;z-index:1}
 .kp-sol .h5{max-width:calc(var(--u)*360)}
