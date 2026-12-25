@@ -331,16 +331,21 @@
     const ilerle = () => {
       if (mesgul) return; const im = sira.shift(); if (!im) return;
       mesgul = true; const son = () => { mesgul = false; ilerle(); };
-      if (im.loading === 'lazy') im.loading = 'eager';
       im.decode().then(son, son);
     };
     yakinIO = new IntersectionObserver((ks, io) => { ks.forEach(x => {
       if (!x.isIntersecting) return; io.unobserve(x.target);
-      sira.push(...qa('img', x.target).filter(im => im.offsetWidth));
+      const yeni = qa('img', x.target).filter(im => im.offsetWidth); yeni.forEach(indir); sira.push(...yeni);
       if (!AZ && !MOBIL) qa('video[data-cicek]', x.target).filter(v => v.offsetWidth).forEach(cicekYukle);
     }); ilerle(); }, { rootMargin: '300% 0px' });
     qa('.bolum', k).forEach(b => yakinIO.observe(b));
+    if (MOBIL || (navigator.connection || {}).saveData) return;
+    let dur = false; temizle.push(() => { dur = true; });
+    const isci = async l => { while (!dur && l.length) { const im = l.shift(); indir(im); if (!im.complete) await new Promise(r => { im.addEventListener('load', r, { once: true }); im.addEventListener('error', r, { once: true }); }); } };
+    const basla = () => setTimeout(() => { const s = im => (im.closest('[data-dk]') ? 0 : 1), l = qa('img[loading=lazy]', k).filter(im => im.offsetWidth).sort((a, b) => s(a) - s(b));   for (let i = 0; i < 4; i++) isci(l); }, 600);
+    if (document.readyState === 'complete') basla(); else addEventListener('load', basla, { once: true });
   }
+  const indir = im => { if (im.loading === 'lazy') im.loading = 'eager'; };
   const cicekYukle = v => { if (v.src) return; v.preload = 'auto'; v.src = `/cicek/${v.dataset.cicek}.${SAFARI ? 'mov' : 'webm'}`; v.load(); };
 
   let cicekIO = null;
