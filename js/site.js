@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   window.TOB_HAZIR = true;
-  const H = document.documentElement;
+  const H = document.documentElement, EN = H.lang === 'en';
   if (!H.classList.contains('js') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { H.classList.add('js'); const o = document.querySelector('[data-onyukleme]'); o && o.remove(); }
   const g = window.gsap, ST = window.ScrollTrigger;
   if (!g || !ST || !window.SplitText || !window.CustomEase) { H.classList.remove('js'); return; }
@@ -209,13 +209,13 @@
         const yanlis = i.type === 'checkbox' ? !i.checked : i.type === 'email' ? !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i.value.trim()) : !i.value.trim();
         i.closest('.alan, .onay').classList.toggle('hata', yanlis); if (yanlis) bos = true;
       });
-      if (bos) { goster(hata, 'Lütfen yıldızlı alanları doğru doldurun ve KVKK onayını işaretleyin.'); return; }
+      if (bos) { goster(hata, EN ? 'Please fill in the required fields correctly and tick the KVKK consent.' : 'Lütfen yıldızlı alanları doğru doldurun ve KVKK onayını işaretleyin.'); return; }
       const v = new FormData(f);
       if (v.get('website')) return;
       const adres = uc();
       if (!adres) {
         window.TOB.formOnizleme = (window.TOB.formOnizleme || 0) + 1;
-        goster(bilgi, 'Önizleme: form gönderilmedi.');
+        goster(bilgi, EN ? 'Preview: the form was not sent.' : 'Önizleme: form gönderilmedi.');
         return;
       }
       const d = q('button[type=submit]', f); d.disabled = true;
@@ -229,7 +229,7 @@
           g.fromTo(ok.children, { opacity: 0, y: 3.333 * rem() }, { opacity: 1, y: 0, duration: D.l, ease: 'Out', stagger: .1 });
         } });
       } catch (_) {
-        goster(hata, 'Bir sorun oluştu, lütfen tekrar deneyin ya da +90 (252) 606 00 01 numarasını arayın.');
+        goster(hata, EN ? 'Something went wrong. Please try again or call +90 (252) 606 00 01.' : 'Bir sorun oluştu, lütfen tekrar deneyin ya da +90 (252) 606 00 01 numarasını arayın.');
       } finally { d.disabled = false; }
     });
   };
@@ -240,7 +240,6 @@
   function menuDurum(v) {
     H.classList.toggle('menu-acik', v); MM.setAttribute('aria-hidden', !v); MD.setAttribute('aria-expanded', v);
     qa('.e', MD).forEach((x, i) => x.classList.toggle('acik', i === +v));
-    [['.m1', -45, 2.5], ['.m2', 45, -2.5]].forEach(([s, r, y]) => g.to(q(s, MD), { rotate: v ? r : 0, y: v ? y : 0, svgOrigin: '12 12', duration: AZ ? 0 : D.s, ease: 'InOut' }));
   }
   function menuAc() {
     if (!MM || menuAcik) return;
@@ -751,6 +750,8 @@
     });
   })();
 
+  const dilAdres = () => { const y = location.pathname.replace(/^\/en(?=\/)/, ''); qa('[data-dil]').forEach(a => { a.href = (a.dataset.dil === 'en' ? '/en' : '') + y + location.search; }); };
+
   let gecis = false;
   async function sayfaGit(url, it) {
     if (gecis) return; gecis = true;
@@ -774,6 +775,7 @@
       });
       const kir = q('.kirinti'), kirY = d.querySelector('.kirinti');
       if (kir) kir.remove(); if (kirY) q('.ust').after(document.importNode(kirY, true));
+      dilAdres();
       temaEl = qa('[data-tema]');
       const m = document.importNode(ham = yeni, true);
       eski.replaceWith(m);
@@ -790,6 +792,7 @@
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href]');
     if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.hasAttribute('download')) return;
+    if (a.dataset.dil) { dilAdres(); if (a.hasAttribute('aria-current')) e.preventDefault(); return; }
     const u = new URL(a.href, location.href);
     if (u.origin !== location.origin || /^(mailto|tel):/.test(a.getAttribute('href'))) return;
     if (u.pathname === location.pathname && u.search === location.search) {

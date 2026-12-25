@@ -1,8 +1,8 @@
 (function () {
   'use strict';
   const T = window.TOB = window.TOB || {}; T.s3 = T.s3 || {};
-  const BAS = .98, ARA = .09, CEKIL = .4;
-  const CICEK = [.4, .75], RAKAM = 1.28, YANA = 78, MOB_YANA = 62;
+  const BAS = .98, ARA = .09;
+  const CICEK = [.4, .75], YANA = 78, MOB_YANA = 62;
   const ACILMA = 1.25, KAPANMA = .15, BUYUME = .75, OLCEK = 1.84, SOL = [22.222, 49.444, 36.111, 99.074], SAG = [50.556, 77.778, .926, 63.889], PENCERE = [18.519, 81.481];
   const kis = x => Math.min(1, Math.max(0, x)), ara = (a, b, t) => a + (b - a) * t, yumusak = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const pencereler = t => {
@@ -28,12 +28,10 @@
       const kes = s => { const [yol, w] = pencereler((s.progress * (s.end - s.start)) / innerHeight); f.style.clipPath = yol; f.style.setProperty('--ln-golge', w.toFixed(3)); };
       ST.create({ trigger: mm, start: 'top bottom', end: () => '+=' + (ACILMA + KAPANMA + BUYUME) * innerHeight, invalidateOnRefresh: true, onUpdate: kes, onRefresh: kes }); temizle.push(() => { f.style.clipPath = ''; });
       g.delayedCall(1.5, () => [im, ...qa('[data-im] img', main)].forEach(x => { if (x.loading === 'lazy' && x.offsetWidth) x.loading = 'eager'; }));
-      const p = qa('[data-par]', mm), r = q('[data-ln-r]', mm), rp = qa('[data-par]', r), yazi = p.filter(el => !r.contains(el));
-      p.forEach(bas); g.set(p, { visibility: 'inherit' });
+      const yazi = qa('[data-par]', mm);
+      yazi.forEach(bas); g.set(yazi, { visibility: 'inherit' });
       ST.create({ trigger: mm, start: yer(BAS), invalidateOnRefresh: true, onEnter: () => sirala(yazi), onLeaveBack: () => yazi.forEach(el => kapa(el)) });
       qa('[data-ln-cicek]', mm).forEach(c => g.to(c, { xPercent: YANA * c.dataset.lnCicek, yPercent: 18, ease: 'none', scrollTrigger: { trigger: mm, start: yer(CICEK[0]), end: () => '+=' + CICEK[1] * innerHeight, scrub: true, invalidateOnRefresh: true } }));
-      g.set(r, { '--ln-cizgi': 0 });
-      ST.create({ trigger: mm, start: yer(RAKAM), invalidateOnRefresh: true, onEnter: () => { g.to(r, { '--ln-cizgi': 1, duration: 1.2, ease: 'Out', overwrite: true }); sirala(rp, .1); }, onLeaveBack: () => { g.to(r, { '--ln-cizgi': 0, duration: CEKIL, ease: 'In', overwrite: true }); rp.forEach(el => kapa(el)); } });
     },
   };
 })();

@@ -183,6 +183,24 @@
     })();
 
     (() => {
+      const k = q('[data-dk]', main); if (!k || MOBIL || AZ) return;
+      const s = qa('.dk-s', k), y = qa('[data-dk-y]', k), v = () => innerHeight;
+      const HIZ = [.62, .2, .46, .95, .3, .74, .12], SIRA = [2, 4, 1, 0, 3, 1, 5];
+      const BIR = 1.5, ARA = .09, AC = .7, GEC = .35, SON = 3.9;
+      y.forEach(bas); g.set(y, { visibility: 'inherit' });
+      const t = g.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: k, start: 'top bottom', end: () => '+=' + SON * v(), scrub: .7, invalidateOnRefresh: true } });
+      s.forEach((el, i) => {
+        const p = q('[data-dk-p]', el), a = q('.dk-a', p), b = q('.dk-b', p), b0 = BIR + SIRA[i] * ARA, c = getComputedStyle(el), T = c.getPropertyValue('--t').trim(), D = c.getPropertyValue('--d').trim(), ara = 10 * u();
+        t.fromTo(el, { y: () => HIZ[i] * v() }, { y: () => HIZ[i] * -.1 * v(), duration: BIR }, 0).to(el, { y: 0, duration: AC, ease: 'InOut' }, BIR);
+        t.fromTo(p, { clipPath: `inset(${T} ${ara}px ${D} ${ara}px)` }, { clipPath: 'inset(0% 0px 0% 0px)', duration: AC, ease: 'InOut' }, b0);
+        t.fromTo(b, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: AC, ease: 'InOut' }, b0 + GEC).fromTo(a, { yPercent: 0 }, { yPercent: -22, duration: AC, ease: 'InOut' }, b0 + GEC);
+      });
+      t.fromTo(qa('.dk-b img', k), { yPercent: 0 }, { yPercent: -9, duration: SON - BIR }, BIR);
+      t.fromTo(q('.c-dk', k), { y: () => .25 * v() }, { y: 0, duration: BIR }, 0).to(q('.c-dk', k), { yPercent: -115, duration: .8, ease: 'In' }, BIR);
+      ST.create({ trigger: k, start: 'top 38%', end: () => '+=' + .92 * v(), onToggle: x => y.forEach((el, i) => x.isActive ? ac(el, i * .12) : kapa(el, 0)) });
+    })();
+
+    (() => {
       const k = q('[data-ss]', main); if (!k) return;
       const f = qa('[data-ss-f]', k), t = qa('[data-ss-t]', k), bt = qa('[data-ss-b]', k), sag = q('[data-ss-sag]', k), dg = q('.ss-d', k);
       const adlar = bt.map(b => q('[data-par]', b)); adlar.forEach(bas); t.forEach(x => hazirla(x)); bas(dg); g.set([...adlar, dg], { visibility: 'inherit' });
