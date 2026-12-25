@@ -1,4 +1,4 @@
-const EN = document.documentElement.lang === 'en';
+const M = window.TOB_M || {};
 window.TOB = window.TOB || {}; window.TOB.sayfalar = window.TOB.sayfalar || {};
 
 const KL = { ad: 'tob-konutlar', don: (performance.getEntriesByType('navigation')[0] || {}).type === 'back_forward', oku() { try { return JSON.parse(sessionStorage.getItem(this.ad)); } catch (_) { return null; } } };
@@ -33,7 +33,7 @@ window.TOB.sayfalar.konutlar = (main, o) => {
     sifir.classList.toggle('kapali', suz.koleksiyon === '*' && suz.oda === '*' && sira === 'sira');
   }
   function goster() {
-    const n = yerlestir(), t = { v: sayi }; sayi = n; duyur.textContent = n + (EN ? ' homes' : ' konut');
+    const n = yerlestir(), t = { v: sayi }; sayi = n; duyur.textContent = (M.konut || '# konut').replace('#', n);
     g.to(t, { v: n, duration: sn(D.m), ease: 'Out', onUpdate: () => { say.textContent = Math.round(t.v); }, onComplete: () => { say.textContent = n; } });
     if (!n) g.fromTo(bos, { opacity: 0 }, { opacity: 1, duration: sn(D.m), ease: 'Out' });
     if (yok) return;
@@ -122,7 +122,7 @@ window.TOB.sayfalar.konut = (main, o) => {
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-pencere="talep"]'); if (!b) return;
   const f = document.querySelector('.pencere [data-form]'); if (!f) return;
-  const m = f.elements.message, s = f.elements.collection, yeni = b.dataset.konut ? (EN ? 'I am interested in: ' : 'İlgilendiğim konut: ') + b.dataset.konut : '';
+  const m = f.elements.message, s = f.elements.collection, yeni = b.dataset.konut ? (M.ilgi || 'İlgilendiğim konut: ') + b.dataset.konut : '';
   if (m.value && m.value !== m.dataset.hazir) return;
   if (!yeni && !m.dataset.hazir) return;
   m.value = m.dataset.hazir = yeni; s.selectedIndex = yeni ? +b.dataset.konutKol : 0;

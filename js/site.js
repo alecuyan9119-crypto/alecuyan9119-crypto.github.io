@@ -1,11 +1,12 @@
 (() => {
   'use strict';
   window.TOB_HAZIR = true;
-  const H = document.documentElement, EN = H.lang === 'en';
+  const H = document.documentElement, M = window.TOB_M || {};
   if (!H.classList.contains('js') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { H.classList.add('js'); const o = document.querySelector('[data-onyukleme]'); o && o.remove(); }
   const g = window.gsap, ST = window.ScrollTrigger;
   if (!g || !ST || !window.SplitText || !window.CustomEase) { H.classList.remove('js'); return; }
   g.registerPlugin(ST, SplitText, CustomEase);
+  if (/^(ar|fa|hi)$/.test(H.lang)) { const kur = SplitText.create.bind(SplitText); SplitText.create = (el, o) => { const s = kur(el, { ...o, type: o.type.replace(/words,chars|chars/, 'words'), wordsClass: 'kelime harf' }); s.chars = s.words; return s; }; }
 
   const AZ = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mob = () => innerWidth < 992;
@@ -209,13 +210,13 @@
         const yanlis = i.type === 'checkbox' ? !i.checked : i.type === 'email' ? !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i.value.trim()) : !i.value.trim();
         i.closest('.alan, .onay').classList.toggle('hata', yanlis); if (yanlis) bos = true;
       });
-      if (bos) { goster(hata, EN ? 'Please fill in the required fields correctly and tick the KVKK consent.' : 'Lütfen yıldızlı alanları doğru doldurun ve KVKK onayını işaretleyin.'); return; }
+      if (bos) { goster(hata, M.uyari || 'Lütfen yıldızlı alanları doğru doldurun ve KVKK onayını işaretleyin.'); return; }
       const v = new FormData(f);
       if (v.get('website')) return;
       const adres = uc();
       if (!adres) {
         window.TOB.formOnizleme = (window.TOB.formOnizleme || 0) + 1;
-        goster(bilgi, EN ? 'Preview: the form was not sent.' : 'Önizleme: form gönderilmedi.');
+        goster(bilgi, M.onizleme || 'Önizleme: form gönderilmedi.');
         return;
       }
       const d = q('button[type=submit]', f); d.disabled = true;
@@ -229,28 +230,28 @@
           g.fromTo(ok.children, { opacity: 0, y: 3.333 * rem() }, { opacity: 1, y: 0, duration: D.l, ease: 'Out', stagger: .1 });
         } });
       } catch (_) {
-        goster(hata, EN ? 'Something went wrong. Please try again or call +90 (252) 606 00 01.' : 'Bir sorun oluştu, lütfen tekrar deneyin ya da +90 (252) 606 00 01 numarasını arayın.');
+        goster(hata, M.hata || 'Bir sorun oluştu, lütfen tekrar deneyin ya da +90 (252) 606 00 01 numarasını arayın.');
       } finally { d.disabled = false; }
     });
   };
   { const f = q('.pencere [data-form]'); f && formKur(f, f.closest('.pen-k')); }
 
-  const MM = q('#mmenu'), MD = q('.mob-dugme'), MA = MM && q('[data-mm-alt]', MM);
-  function altListe(v) { MA.setAttribute('aria-expanded', v); q('#' + MA.getAttribute('aria-controls')).classList.toggle('acik', v); }
+  const MM = q('#mmenu'), MD = q('.mob-dugme'), MA = MM ? qa('[data-mm-alt]', MM) : [];
+  function altListe(d) { MA.forEach(b => { const v = b === d && b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', v); q('#' + b.getAttribute('aria-controls')).classList.toggle('acik', v); }); }
   function menuDurum(v) {
     H.classList.toggle('menu-acik', v); MM.setAttribute('aria-hidden', !v); MD.setAttribute('aria-expanded', v);
     qa('.e', MD).forEach((x, i) => x.classList.toggle('acik', i === +v));
   }
   function menuAc() {
     if (!MM || menuAcik) return;
-    temaHepsi('koyu'); menuAcik = true; kilit(true); altListe(false); q('.mm-p', MM).scrollTop = 0; menuDurum(true);
+    temaHepsi('koyu'); menuAcik = true; kilit(true); altListe(); q('.mm-p', MM).scrollTop = 0; menuDurum(true);
   }
   function menuKapa() {
     if (!menuAcik) return;
     menuAcik = false; menuDurum(false); kilit(false); temaYenile();
   }
   MD && MD.addEventListener('click', () => (menuAcik ? menuKapa() : menuAc()));
-  MM && MM.addEventListener('click', e => { if (e.target.closest('[data-mm-alt]')) altListe(MA.getAttribute('aria-expanded') !== 'true'); else if (e.target.closest('a,[data-mm-kapat]')) menuKapa(); });
+  MM && MM.addEventListener('click', e => { const ab = e.target.closest('[data-mm-alt]'); if (ab) altListe(ab); else if (e.target.closest('a,[data-mm-kapat]')) menuKapa(); });
   MM && MM.addEventListener('touchmove', e => { const p = q('.mm-p', MM); if (!p.contains(e.target) || p.scrollHeight <= p.clientHeight) e.preventDefault(); }, { passive: false });
   let temaYenile = () => {};
 
@@ -589,11 +590,22 @@
   }
 
 
+  function dilSigdir(main) {
+    if (/^(tr|en)$/.test(H.lang)) return;
+    const W = innerWidth, pay = rem() * (mob() ? 24 / 4.16 : 3), r = document.createRange(), l = [];
+    qa('.h1,.h2,.h3,.h4,.h5,.h6,.a1,.a2,.kus-t .p1', main).forEach(el => {
+      if (el._sig || !el.firstChild || el.closest('.ab-ad')) return; r.selectNodeContents(el); const k = r.getBoundingClientRect(); if (!k.width) return;
+      const genis = W - 2 * pay, sol = k.left >= 0 && k.left < W && getComputedStyle(el).textAlign !== 'center' ? Math.min(genis, W - pay * .8 - k.left) : genis, o = Math.min(sol / k.width, el.clientWidth && el.scrollWidth > el.clientWidth + 2 ? el.clientWidth / el.scrollWidth : 1);
+      if (o < 1) l.push([el, Math.max(.4, o) * parseFloat(getComputedStyle(el).fontSize)]);
+    });
+    l.forEach(([el, b]) => { el._sig = true; el.style.fontSize = (b / rem()).toFixed(4) + 'rem'; });
+  }
   function sayfaKur(main, bekle) {
     MOBIL = mob();
     temizle = [];
     temaHepsi((main.dataset.ust || 't-renk').slice(2));
     qa('[data-sigdir]', main).forEach(sigdir);
+    dilSigdir(main);
     let yatay = null;
     ctx = g.context(() => {
       sahneGunduzGece(main);
@@ -755,7 +767,16 @@
     });
   })();
 
-  const dilAdres = () => { const y = location.pathname.replace(/^\/en(?=\/)/, ''); qa('[data-dil]').forEach(a => { a.href = (a.dataset.dil === 'en' ? '/en' : '') + y + location.search; }); };
+  const DO = new RegExp('^/(' + [...new Set(qa('[data-dil]').map(a => a.dataset.dil))].join('|') + ')(?=/)');
+  const dilAdres = () => { const y = location.pathname.replace(DO, ''); qa('[data-dil]').forEach(a => { a.href = (a.dataset.dil === 'tr' ? '' : '/' + a.dataset.dil) + y + location.search; }); };
+  const DK = q('[data-dil-kutu]'), DD = DK && q('.dil-d', DK); let dy = 0;
+  const dilListe = v => { if (!DK || DK.classList.contains('acik') === v) return; dy = scrollY; DK.classList.toggle('acik', v); DD.setAttribute('aria-expanded', v); };
+  if (DK) {
+    DD.addEventListener('click', () => dilListe(!DK.classList.contains('acik')));
+    document.addEventListener('pointerdown', e => { if (!DK.contains(e.target)) dilListe(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && DK.classList.contains('acik')) { dilListe(false); DD.focus(); } });
+    addEventListener('scroll', () => { if (Math.abs(scrollY - dy) > 40) dilListe(false); }, { passive: true });
+  }
 
   let gecis = false;
   async function sayfaGit(url, it) {

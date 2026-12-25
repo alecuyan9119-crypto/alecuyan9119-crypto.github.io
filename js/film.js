@@ -41,7 +41,7 @@
     if (!t) return false;
     var p = t.content.firstElementChild.cloneNode(true);
     var f = document.createElement('iframe');
-    f.src = GOMULU; f.title = document.documentElement.lang === 'en' ? 'Promo Film' : 'Tanıtım Filmi'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    f.src = GOMULU; f.title = (window.TOB_M || {}).film || 'Tanıtım Filmi'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
     f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
     p.querySelector('[data-film-kutu]').appendChild(f);
     Array.prototype.forEach.call(p.querySelectorAll('[data-film-kapat]'), function (b) { b.addEventListener('click', kapa); });

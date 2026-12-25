@@ -1,5 +1,5 @@
 /* The One Bodrum: bir kez açılan sayfa bağlantı yavaşken ya da yokken de açılır. Sürüm değişince eski kayıt silinir. Videolar kaydedilmez. */
-const AD = 'tob-24';
+const AD = 'tob-25';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('tob-') && x !== AD).map(x => caches.delete(x)))).then(() => clients.claim())));
 const sakla = (istek, y) => { if (y && y.status === 200 && y.type === 'basic') { const k = y.clone(); caches.open(AD).then(c => c.put(istek, k)).catch(() => {}); } return y; };

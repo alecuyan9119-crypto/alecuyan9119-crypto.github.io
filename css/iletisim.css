@@ -20,7 +20,7 @@
 .hrt-hat .ana{stroke-width:3.2;opacity:.32}
 .hrt-bina{fill:currentColor;opacity:.24}
 .hrt-yer{fill:currentColor;opacity:.62}
-.hrt-yer text{font-family:"Etiket",sans-serif;font-weight:700;font-size:9.5px;letter-spacing:.048em;text-transform:uppercase}
+.hrt-yer text{font-family:"Etiket",var(--ym,sans-serif);font-weight:700;font-size:9.5px;letter-spacing:.048em;text-transform:uppercase}
 .hrt-pin{position:absolute;width:calc(var(--u)*16);height:calc(var(--u)*16);margin:calc(var(--u)*-8) 0 0 calc(var(--u)*-8)}
 .hrt-kart{position:absolute;right:calc(var(--u)*-18);bottom:calc(var(--u)*8);display:flex;align-items:center;gap:calc(var(--u)*16);padding:calc(var(--u)*12) calc(var(--u)*12) calc(var(--u)*20) calc(var(--u)*24);background:var(--lacivert);white-space:nowrap;clip-path:polygon(0 0,100% 0,100% calc(100% - calc(var(--u)*8)),calc(100% - calc(var(--u)*18)) calc(100% - calc(var(--u)*8)),calc(100% - calc(var(--u)*26)) 100%,calc(100% - calc(var(--u)*34)) calc(100% - calc(var(--u)*8)),0 calc(100% - calc(var(--u)*8)))}
 .hrt-y{display:flex;flex-direction:column;align-items:flex-end;gap:calc(var(--u)*4)}
@@ -53,4 +53,4 @@
   .hrt-yer text{font-size:13px}
   .hrt-gen{display:none}
 }
-@media (max-width:991px){.ilt-ad .h1{font-size:calc(var(--u)*148);line-height:.84}.ilt-kutu .ilt>.b96{height:calc(var(--u)*40)}}
+@media (max-width:991px){.ilt-ad .h1{font-size:calc((calc(var(--u)*148))*var(--bk,1));line-height:.84}.ilt-kutu .ilt>.b96{height:calc(var(--u)*40)}}
